@@ -71,17 +71,17 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/label-activity-dark.svg"><img src="assets/label-activity-light.svg" width="100%" alt="GitHub activity"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="On GitHub: 10,260 contributions in the last year, a 371-day current streak, longest streak 371 days, 16,492 contributions since 2020, 186 public repos, 13 stars earned, 3 followers."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="On GitHub: 10,261 contributions in the last year, a 372-day current streak, longest streak 372 days, 16,494 contributions since 2020, 186 public repos, 13 stars earned, 3 followers."></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/graph-6m-dark.svg"><img src="assets/graph-6m-light.svg" width="100%" alt="3,587 contributions in the last 6 months"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/graph-6m-dark.svg"><img src="assets/graph-6m-light.svg" width="100%" alt="3,310 contributions in the last 6 months"></picture>
 
 <details><summary><b>Last 12 months</b></summary>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/graph-12m-dark.svg"><img src="assets/graph-12m-light.svg" width="100%" alt="10,346 contributions in the last 12 months"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/graph-12m-dark.svg"><img src="assets/graph-12m-light.svg" width="100%" alt="10,261 contributions in the last 12 months"></picture>
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/line-30d-dark.svg"><img src="assets/line-30d-light.svg" width="100%" alt="503 contributions in the last 30 days"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/line-30d-dark.svg"><img src="assets/line-30d-light.svg" width="100%" alt="471 contributions in the last 30 days"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/label-contact-dark.svg"><img src="assets/label-contact-light.svg" width="100%" alt="Let's work together"></picture>
 
