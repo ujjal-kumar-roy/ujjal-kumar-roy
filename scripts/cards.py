@@ -7,6 +7,7 @@ import math
 from svgkit import Svg, Theme, fit, fit_size, flow, icon, text_width, wrap
 
 W = 900
+PHONE_W = 360  # card width for screens up to 640px
 PALETTE = ["blue", "green", "amber", "purple", "teal", "red"]
 TILTS = [-1.0, 0.8, -0.6, 1.0, -0.8, 0.6]
 
@@ -19,24 +20,27 @@ def _plural(n: int, word: str) -> str:
     return f"{n} {word}{'' if n == 1 else 's'}"
 
 
-def hero(t: Theme, p: dict, data: dict, st: dict):
-    x0, base = 164, 98
+def hero(t: Theme, p: dict, w: int = W):
+    phone = w < W
+    x0, base, edge = (24, 102, 24) if phone else (164, 98, 32)
     name = p.get("display_name", p["name"])
     corner = p.get("corner", "")
     dot = 14 if corner and p.get("corner_dot") else 0
     cw = text_width(corner, "display-bold", 16) + 28 + dot if corner else 0
-    right = W - 32 - cw - 18 if corner else W - 32
+    right = w - edge - (cw + 18 if corner and not phone else 0)
     hi = "Hi, I'm "
-    size = fit_size(hi + name, "display-bold", 46, right - x0 - 14, 30, -0.03)
-    lines = wrap(p["tagline"], "display", 17, W - x0 - 48, max_lines=3)
-    h = 196 + (len(lines) - 1) * 24
+    size = fit_size(hi + name, "display-bold", 46, right - x0 - 14, 24, -0.03)
+    lines = wrap(p["tagline"], "display", 17, right - x0 if phone else w - x0 - 48, max_lines=7 if phone else 3)
+    tags, bottom = flow(p["tags"], x0, base + 26 + len(lines) * 24, w - x0 - edge)
+    h = bottom + 26
     alt = p.get("hero_alt") or f"Hi, I'm {name}. {p['tagline']}"
-    s = Svg(W, h, t, alt)
+    s = Svg(w, h, t, alt)
     s.board()
 
-    s.sticker(32, 40, 104, 104, t["card"], r=20, shadow=6, stroke=2.5, shadow_fill=t["pop"])
-    isz = fit_size(p["initials"], "display-bold", 46, 84, 28, -0.03)
-    s.text(84, 92 + isz * 0.37, p["initials"], isz, "display-bold", t["text"], anchor="middle", tracking=-0.03)
+    if not phone:  # on phones GitHub shows the profile photo right above
+        s.sticker(32, 40, 104, 104, t["card"], r=20, shadow=6, stroke=2.5, shadow_fill=t["pop"])
+        isz = fit_size(p["initials"], "display-bold", 46, 84, 28, -0.03)
+        s.text(84, 92 + isz * 0.37, p["initials"], isz, "display-bold", t["text"], anchor="middle", tracking=-0.03)
 
     s.text(x0, base, hi, size, "display-bold", tracking=-0.03)
     nx = x0 + text_width(hi, "display-bold", size, -0.03)
@@ -49,10 +53,11 @@ def hero(t: Theme, p: dict, data: dict, st: dict):
     for ln in lines:
         s.text(x0, y, ln, 17, "display", t["text"])
         y += 24
-    s.chips(x0, y - 6, [(tag, t[PALETTE[i % len(PALETTE)]]) for i, tag in enumerate(p["tags"])], size=11)
+    for i, (tx, ty, tag, _) in enumerate(tags):
+        s.chip(tx, ty, tag, t[PALETTE[i % len(PALETTE)]])
 
     if corner:
-        cx = W - 32 - cw
+        cx = x0 if phone else w - edge - cw
         s.sticker(cx, 26, cw, 36, t[p.get("corner_color", "pop")], r=10, shadow=3, tilt=3)
         s.add(f'<g transform="rotate(3 {cx + cw / 2:.1f} 44)">')
         if dot:
@@ -77,18 +82,6 @@ def badge(t: Theme, link: dict, login: str):
     if handle:
         s.text(48 + lw + 12, 29, handle, 15, "mono", t["text"])
     return s.render(), alt
-
-
-def label(t: Theme, title: str, chip: str, color: str):
-    s = Svg(W, 64, t, title)
-    w = text_width(title, "display-bold", 22) + 28
-    s.sticker(8, 12, w, 40, t[color], r=10, tilt=-2)
-    s.add(f'<g transform="rotate(-2 {8 + w / 2:.1f} 32)">')
-    s.text(8 + 14, 40, title, 22, "display-bold", tracking=-0.02)
-    s.add("</g>")
-    if chip:
-        s.chip(8 + w + 18, 21, chip, t["card"], size=11)
-    return s.render(), title
 
 
 def whoami(t: Theme, term: dict):
@@ -141,20 +134,21 @@ def whoami(t: Theme, term: dict):
     return s.render(), alt
 
 
-def tiles(t: Theme, items: list[dict], cols: int = 3, alt_prefix: str = ""):
-    gap, rgap = 16, 20
-    tw = (W - 56 - (cols - 1) * gap) / cols
-    labels = [wrap(it["label"], "mono", 12, tw - 32, max_lines=3) for it in items]
+def tiles(t: Theme, items: list[dict], cols: int = 3, alt_prefix: str = "", w: int = W):
+    pad, gap, rgap = (28, 16, 20) if w == W else (14, 14, 16)
+    cols = cols if w == W else 2
+    tw = (w - 2 * pad - (cols - 1) * gap) / cols
+    labels = [wrap(it["label"], "mono", 12, tw - 32, max_lines=5) for it in items]
     th = 72 + max(len(l) for l in labels) * 16
     rows = math.ceil(len(items) / cols)
     h = 28 + rows * th + (rows - 1) * rgap + 30
     alt = alt_prefix + "; ".join(f"{it['value']} {it['label']}" for it in items) + "."
-    s = Svg(W, h, t, alt)
+    s = Svg(w, h, t, alt)
     s.board()
     for i, it in enumerate(items):
         r, c = divmod(i, cols)
         in_row = min(cols, len(items) - r * cols)
-        x = 28 + (cols - in_row) * (tw + gap) / 2 + c * (tw + gap)
+        x = pad + (cols - in_row) * (tw + gap) / 2 + c * (tw + gap)
         y = 28 + r * (th + rgap)
         tilt = TILTS[i % len(TILTS)]
         inner = icon(it.get("icon", "star"), x + tw - 40, y + 14, 24, t["line"], t["card"], t["pop"])
@@ -195,8 +189,8 @@ def snapshot(t: Theme, rows: list[dict], title: str = "Snapshot"):
 CARD_W = 440
 
 
-def card_layout(items: list[dict]) -> dict:
-    lines = max(len(wrap(c["desc"], "display", 15, CARD_W - 28 - 32, max_lines=4)) for c in items)
+def card_layout(items: list[dict], cw: int = CARD_W) -> dict:
+    lines = max(len(wrap(c["desc"], "display", 15, cw - 28 - 32, max_lines=7)) for c in items)
     return {"lines": lines, "impact": any(c.get("impact") for c in items),
             "tags": any(c.get("tags") for c in items), "footer": any(c.get("footer") for c in items)}
 
@@ -214,13 +208,13 @@ def _card_rows(lay: dict, y: float):
     return impact_y, tags_y, footer_y, cur + 16
 
 
-def card(t: Theme, c: dict, i: int, linked: bool = False, lay: dict | None = None):
-    lay = lay or card_layout([c])
-    x, y, w = 12, 12, CARD_W - 28
+def card(t: Theme, c: dict, i: int, lay: dict, cw: int = CARD_W):
+    x, y, w = 12, 12, cw - 28
+    linked = bool(c.get("url"))
     impact_y, tags_y, footer_y, bottom = _card_rows(lay, y)
     h = bottom - y
     alt = c.get("alt") or (f"{c['title']}: {c['desc']}" + (f" Impact: {c['impact']}." if c.get("impact") else ""))
-    s = Svg(CARD_W, h + 28, t, alt)
+    s = Svg(cw, h + 28, t, alt)
     s.board(r=18)
     fill = t[c.get("color") or PALETTE[i % len(PALETTE)]]
     s.sticker(x, y, w, h, fill, r=16)
@@ -231,7 +225,7 @@ def card(t: Theme, c: dict, i: int, linked: bool = False, lay: dict | None = Non
         s.add(icon("arrow", x + w - 36, y + 14, 22, t["line"], t["card"], t["pop"]))
 
     title_max = w - 80 - (40 if linked else 16)
-    tsize = fit_size(c["title"], "display-bold", 22, title_max, 18, -0.02)
+    tsize = fit_size(c["title"], "display-bold", 22, title_max, 13)
     s.text(x + 78, y + 38, fit(c["title"], "display-bold", tsize, title_max), tsize, "display-bold", tracking=-0.02)
     if c.get("status"):
         s.chip(x + 78, y + 46, c["status"], t["go"], size=10, color=t["on-pop"], h=19, pad=7)
@@ -239,8 +233,8 @@ def card(t: Theme, c: dict, i: int, linked: bool = False, lay: dict | None = Non
     for k, ln in enumerate(wrap(c["desc"], "display", 15, w - 32, max_lines=lay["lines"])):
         s.text(x + 16, y + 92 + k * 20, ln, 15, "display")
     if c.get("impact") and impact_y is not None:
-        cw = s.chip(x + 16, impact_y, "impact", t["pop"], size=10, color=t["on-pop"], h=22, pad=7)
-        s.text(x + 16 + cw + 10, impact_y + 15.5, fit(c["impact"], "display-bold", 14, w - 32 - cw - 10),
+        iw = s.chip(x + 16, impact_y, c.get("impact_label", "impact"), t["pop"], size=10, color=t["on-pop"], h=22, pad=7)
+        s.text(x + 16 + iw + 10, impact_y + 15.5, fit(c["impact"], "display-bold", 14, w - 32 - iw - 10),
                14, "display-bold")
     if c.get("tags") and tags_y is not None:
         tx, room = x + 16, w - 32
@@ -268,8 +262,9 @@ def repo_card_data(r: dict, login: str) -> dict:
     }
 
 
-def chipboard(t: Theme, groups: list[dict], title: str = "Tech stack"):
-    x0, mw = 48, W - 96
+def chipboard(t: Theme, groups: list[dict], title: str = "Tech stack", w: int = W):
+    x0 = 48 if w == W else 32
+    mw = w - 2 * x0
     y, laid, bottom = 60, [], 60
     for g in groups:
         placed, bottom = flow(g["items"], x0, y + 16, mw, font="mono-bold", size=12, pad=10, h=26, gap=8, row_gap=10)
@@ -278,9 +273,10 @@ def chipboard(t: Theme, groups: list[dict], title: str = "Tech stack"):
     inner_bottom = bottom + 28
     h = inner_bottom + 24
     alt = f"{title}. " + "; ".join(f"{g['title']}: {', '.join(g['items'])}" for g in groups) + "."
-    s = Svg(W, h, t, alt)
+    s = Svg(w, h, t, alt)
     s.board()
-    s.sticker(20, 20, W - 44, inner_bottom - 20, t["card"], r=16)
+    m = 20 if w == W else 12
+    s.sticker(m, 20, w - 2 * m - 4, inner_bottom - 20, t["card"], r=16)
     for gi, (ty, g, placed) in enumerate(laid):
         s.text(x0, ty, g["title"], 17, "display-bold", tracking=-0.01)
         if g.get("note"):
@@ -326,12 +322,14 @@ def timeline(t: Theme, items: list[dict], title: str = "Experience"):
     return s.render(), alt
 
 
-def cta(t: Theme, c: dict):
-    x, y, w = 28, 24, W - 60
-    stamp_w = 176
-    text_w = w - 64 - stamp_w - 24
-    title = wrap(c["title"], "display-bold", 26, text_w, max_lines=3)
-    body = wrap(c["body"], "display", 16, text_w, max_lines=3) if c.get("body") else []
+def cta(t: Theme, c: dict, full_w: int = W):
+    phone = full_w < W
+    x, y, w, tx = (14, 16, full_w - 32, 34) if phone else (28, 24, full_w - 60, 60)
+    stamp = [] if phone else c.get("stamp", [])
+    stamp_w, tsize = 176, 22 if phone else 26
+    text_w = w - 2 * (tx - x) - (stamp_w + 24 if stamp else 0)
+    title = wrap(c["title"], "display-bold", tsize, text_w, max_lines=5)
+    body = wrap(c["body"], "display", 16, text_w, max_lines=6) if c.get("body") else []
     cy = y + 54
     after = cy + (len(title) - 1) * 32
     body_y = after + 32
@@ -339,16 +337,15 @@ def cta(t: Theme, c: dict):
     note_y = after + 30
     h_in = max((note_y if c.get("note") else after) + 30 - y, 170)
     alt = c.get("alt") or " ".join([c["title"], c.get("body", ""), c.get("note", "")]).strip()
-    s = Svg(W, y + h_in + 30, t, alt)
+    s = Svg(full_w, y + h_in + 30, t, alt)
     s.board()
     s.sticker(x, y, w, h_in, t[c.get("color", "blue")], r=18, shadow=6)
     for k, ln in enumerate(title):
-        s.text(x + 32, cy + k * 32, ln, 26, "display-bold", tracking=-0.02)
+        s.text(tx, cy + k * 32, ln, tsize, "display-bold", tracking=-0.02)
     for k, ln in enumerate(body):
-        s.text(x + 32, body_y + k * 22, ln, 16, "display")
+        s.text(tx, body_y + k * 22, ln, 16, "display")
     if c.get("note"):
-        s.text(x + 32, note_y, c["note"], 13, "mono", t["text"], opacity=0.9)
-    stamp = c.get("stamp", [])
+        s.text(tx, note_y, c["note"], 13, "mono", t["text"], opacity=0.9)
     if stamp:
         sh = 34 + 24 * len(stamp)
         sx, sy = x + w - 32 - stamp_w, y + h_in / 2 - sh / 2
@@ -362,7 +359,7 @@ def cta(t: Theme, c: dict):
 
 
 def stats(t: Theme, p: dict, data: dict, st: dict):
-    s = Svg(W, 280, t, "GitHub stats")
+    s = Svg(W, 204, t, "GitHub stats")
     s.board()
     s.text(28, 46, "On GitHub", 24, "display-bold", tracking=-0.02)
     s.text(W - 28, 44, f"redrawn every night · {_date(dt.date.fromisoformat(data['today']))}",
@@ -372,7 +369,7 @@ def stats(t: Theme, p: dict, data: dict, st: dict):
     big = [
         (f"{st['last_year']:,}", ["contributions in", "the last year"], "calendar", "blue"),
         (_plural(st["current_streak"], "day"),
-         ["current streak,", f"since {since.day} {since:%b}" if since else "start one today"], "flame", "green"),
+         ["current streak,", f"since {since.day} {since:%b %Y}" if since else "start one today"], "flame", "green"),
         (_plural(st["longest_streak"], "day"), ["longest streak", "ever"], "trophy", "amber"),
         (f"{st['total']:,}", ["contributions", f"since {st['first_year']}"], "bars", "purple"),
     ]
@@ -388,22 +385,8 @@ def stats(t: Theme, p: dict, data: dict, st: dict):
         s.text(x + 16, 157, lab[1], 12, "mono")
         s.add("</g>")
 
-    small = [
-        (f"{data['public_repos']}", "public repos", "folder", "teal"),
-        (f"{data['stars']}", "stars earned", "star", "red"),
-        (f"{data['followers']}", "followers", "people", "green"),
-    ]
-    sw = (W - 56 - 2 * 16) / 3
-    for i, (val, lab, ic, col) in enumerate(small):
-        x = 28 + i * (sw + 16)
-        s.sticker(x, 198, sw, 56, t[col], tilt=[0.5, -0.5, 0.4][i])
-        s.add(icon(ic, x + 16, 214, 24, t["line"], t["card"], t["pop"]))
-        s.text(x + 52, 235, val, 26, "display-bold")
-        s.text(x + 52 + text_width(val, "display-bold", 26) + 10, 233, lab, 13, "mono")
-
     alt = (f"On GitHub: {st['last_year']:,} contributions in the last year, a {st['current_streak']}-day current streak, "
-           f"longest streak {_plural(st['longest_streak'], 'day')}, {st['total']:,} contributions since {st['first_year']}, "
-           f"{data['public_repos']} public repos, {data['stars']} stars earned, {data['followers']} followers.")
+           f"longest streak {_plural(st['longest_streak'], 'day')}, {st['total']:,} contributions since {st['first_year']}.")
     return s.render(), alt
 
 

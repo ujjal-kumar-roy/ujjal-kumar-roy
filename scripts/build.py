@@ -26,19 +26,25 @@ class Builder:
     def __init__(self, profile: dict, data: dict, st: dict):
         self.p, self.data, self.st = profile, data, st
         self.alts: dict[str, str] = {}
+        self.phones: set[str] = set()
         self.out: list[str] = []
         self.links = {l["kind"]: l for l in profile.get("links", []) if l.get("enabled", True)}
 
-    def emit(self, name: str, fn, *args) -> str:
+    def emit(self, name: str, fn, *args, phone: dict | None = None) -> str:
+        """Draw a light and a dark card, plus a narrow one for phones when `phone` gives its arguments."""
         for mode in ("light", "dark"):
             svg, alt = fn(Theme(mode), *args)
             (ASSETS / f"{name}-{mode}.svg").write_text(svg)
+        if phone:
+            (ASSETS / f"{name}-phone.svg").write_text(fn(Theme("phone"), *args, **phone)[0])
+            self.phones.add(name)
         self.alts[name] = alt
         return name
 
     def pic(self, name: str, width: str = "100%", href: str | None = None, height: str | None = None) -> str:
         size = f'height="{height}"' if height else f'width="{width}"'
-        tag = (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">'
+        phone = f'<source media="(max-width: 640px)" srcset="assets/{name}-phone.svg">' if name in self.phones else ""
+        tag = (f'<picture>{phone}<source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">'
                f'<img src="assets/{name}-light.svg" {size} alt="{_a(self.alts[name])}"></picture>')
         return f'<a href="{_a(href)}">{tag}</a>' if href else tag
 
@@ -53,25 +59,25 @@ class Builder:
         if row:
             self.add('<p align="center">', *row, "</p>", "")
 
-    def label(self, s: dict, slug: str, i: int):
-        if s.get("label"):
-            color = s.get("label_color") or cards.PALETTE[i % len(cards.PALETTE)]
-            self.add(self.pic(self.emit(f"label-{slug}", cards.label, s["label"], s.get("chip", ""), color)), "")
-
     def section(self, s: dict, i: int):
         kind = s["type"]
         slug = s.get("name") or f"{kind}-{i}"
-        self.label(s, slug, i)
+        if s.get("label"):
+            self.add(f"## {s['label']}", "")
         getattr(self, f"_{kind.replace('-', '_')}")(s, slug)
         if s.get("more"):
             m = s["more"]
             self.add(f'<p align="center"><a href="{_a(m["url"])}"><b>{m["text"]}</b></a></p>', "")
 
+    def _text(self, s, slug):
+        self.add(*s["lines"], "")
+
     def _whoami(self, s, slug):
         self.add(self.pic(self.emit(slug, cards.whoami, s)), "")
 
     def _tiles(self, s, slug):
-        self.add(self.pic(self.emit(slug, cards.tiles, s["items"], s.get("cols", 3), s.get("alt_prefix", ""))), "")
+        self.add(self.pic(self.emit(slug, cards.tiles, s["items"], s.get("cols", 3), s.get("alt_prefix", ""),
+                                    phone={"w": cards.PHONE_W})), "")
 
     def _snapshot(self, s, slug):
         self.add(self.pic(self.emit(slug, cards.snapshot, s["rows"], s.get("label", "Snapshot"))), "")
@@ -81,11 +87,12 @@ class Builder:
         if not items:
             return
         lay = cards.card_layout(items)
-        linked = s.get("linked", False)
+        phone = {"lay": cards.card_layout(items, cards.PHONE_W), "cw": cards.PHONE_W}
         row = []
         for j, c in enumerate(items):
-            name = self.emit(f"{slug}-{j}", cards.card, c, j, linked, lay)
-            row.append(self.pic(name, "49%", href=c.get("url") if linked else None))
+            name = self.emit(f"{slug}-{j}", lambda t, lay=lay, **k: cards.card(t, c, j, lay, **k), phone=phone)
+            # pixels, not %: two fit side by side on desktop, and phones stack them at full width
+            row.append(self.pic(name, "410", href=c.get("url")))
         self.add('<p align="center">', *row, "</p>", "")
 
     def _repos(self, s, slug):
@@ -93,10 +100,11 @@ class Builder:
         if not repos:
             repos = [r for r in self.data["repos"] if not r.get("isArchived")]
         repos = repos[: s.get("limit", 4)]
-        self._cards({**s, "linked": True}, slug, [cards.repo_card_data(r, self.data["login"]) for r in repos])
+        self._cards(s, slug, [cards.repo_card_data(r, self.data["login"]) for r in repos])
 
     def _chips(self, s, slug):
-        self.add(self.pic(self.emit(slug, cards.chipboard, s["groups"], s.get("label", "Tech stack"))), "")
+        self.add(self.pic(self.emit(slug, cards.chipboard, s["groups"], s.get("label", "Tech stack"),
+                                    phone={"w": cards.PHONE_W})), "")
         d = s.get("details")
         if d:
             head = d.get("head", ["Layer", "Tools"])
@@ -124,14 +132,14 @@ class Builder:
             self.add(*body)
 
     def _cta(self, s, slug):
-        self.add(self.pic(self.emit(slug, cards.cta, s), href=s.get("href")), "")
+        self.add(self.pic(self.emit(slug, cards.cta, s, phone={"full_w": cards.PHONE_W}), href=s.get("href")), "")
         self.badges(s.get("links", []))
 
     def build(self) -> str:
         p = self.p
         if p.get("comment"):
             self.add(f"<!-- {p['comment']} -->", "")
-        self.add(self.pic(self.emit("hero", cards.hero, p, self.data, self.st)), "")
+        self.add(self.pic(self.emit("hero", cards.hero, p, phone={"w": cards.PHONE_W})), "")
         for kind, link in self.links.items():
             self.emit(f"badge-{kind}", cards.badge, link, self.data["login"])
         self.badges(list(self.links))

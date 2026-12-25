@@ -34,23 +34,26 @@ Everything you see comes from **`profile.json`**. Never edit `README.md` or `ass
 | Field | What it changes |
 |---|---|
 | `display_name`, `initials`, `tagline`, `tags`, `corner` | The hero card. `corner_color` and `corner_dot` style the "Open to work" sticker |
-| `links` | Badge row under the hero. `kind` picks the icon: linkedin, mail, globe, code, stack, github |
-| `sections` | Every block below the badges, in order. Each has a `type`, an optional `label` + `chip` heading |
+| `links` | Badge row under the hero. `kind` picks the icon: linkedin, mail, resume, globe, code, stack, github |
+| `sections` | Every block below the badges, in order. Each has a `type` and an optional `label`, which becomes a real `##` heading |
 | `views_badge`, `footer`, `comment` | Profile-view counter, the keyword line at the bottom, the hidden HTML comment at the top |
 
 Section types:
 
 | `type` | Card |
 |---|---|
+| `text` | Plain Markdown `lines`. Use it for anything people should be able to read on a phone, search or copy |
 | `whoami` | Terminal card. `blocks` of `cmd` + `lines`; `arrows` and `bold_first` style the lines |
 | `tiles` | Big-number stickers (`value`, `label`, `icon`, `color`), `cols` per row |
 | `snapshot` | Key / value sheet (`rows` of `key`, `value`) |
-| `cards` | Two-per-row cards (`title`, `status`, `desc`, `impact`, `tags`, `footer`, `url`). `linked: true` makes them clickable |
+| `cards` | Two-per-row cards (`title`, `status`, `desc`, `impact`, `impact_label`, `tags`, `footer`, `url`). A card with a `url` is clickable |
 | `chips` | Tech stack chip board (`groups` of `title`, `note`, `items`) plus an optional `details` table |
 | `timeline` | Experience stickers (`company`, `role`, `dates`, `desc`, `tags`) |
 | `github` | Stats, 6- and 12-month heatmaps and the 30-day line. `year_toggle` tucks the 12-month map into a `<details>`; `collapsed` hides the whole section in one |
 | `repos` | Cards from your pinned repos (falls back to top-starred) |
 | `cta` | Contact banner with a stamp, linked to `href`, followed by the badges listed in `links` |
+
+The hero, tiles, cards, chips and contact banner also get a narrow `-phone.svg` for screens up to 640px, which follows light or dark mode by itself.
 
 Icons for cards and tiles: calendar, cap, people, bug, bolt, code, layers, payment, shield, pulse, scales, chart, briefcase, trophy, medal, star, sparkle, wheel, cloud, network, pipeline, terminal, repo.
 Colours live in `scripts/tokens.json` (light and dark sets).

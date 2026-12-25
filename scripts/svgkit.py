@@ -113,9 +113,18 @@ def flow(labels: list[str], x: float, y: float, max_w: float, font: str = "mono-
 
 
 class Theme:
+    """"light" and "dark" are fixed. "phone" is one file that follows the reader's theme by itself:
+    GitHub rewrites every <source> that mentions prefers-color-scheme, so a phone + dark source
+    would also show on desktops."""
+
     def __init__(self, mode: str):
-        self.mode = mode
-        self.c = TOKENS["color"][mode]
+        self.mode, self.css = mode, ""
+        self.c = TOKENS["color"].get(mode)
+        if mode == "phone":
+            light, dark = ("".join(f"--{k}:{v};" for k, v in TOKENS["color"][m].items() if isinstance(v, str))
+                           for m in ("light", "dark"))
+            self.css = f":root{{{light}}}@media(prefers-color-scheme:dark){{:root{{{dark}}}}}"
+            self.c = {k: f"var(--{k})" for k in TOKENS["color"]["light"]}
 
     def __getitem__(self, k: str) -> str:
         return self.c[k]
@@ -194,7 +203,7 @@ class Svg:
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h:.0f}" '
             f'viewBox="0 0 {self.w} {self.h:.0f}" xml:space="preserve" role="img" aria-label="{esc(self.title)}">'
             f"<title>{esc(self.title)}</title>"
-            f"<defs><style>{faces}text{{font-kerning:normal;white-space:pre}}</style>"
+            f"<defs><style>{self.t.css}{faces}text{{font-kerning:normal;white-space:pre}}</style>"
             f'<pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">'
             f'<circle cx="2" cy="2" r="1.1" fill="{dot}" opacity="{0.16 if self.t.mode == "dark" else 0.22}"/></pattern>'
             f"</defs>" + "".join(self.parts) + "</svg>"
@@ -226,6 +235,7 @@ def icon(name: str, x: float, y: float, s: float, ink: str, fill: str, accent: s
         "arrow": f'<rect x="2" y="2" width="20" height="20" rx="5" fill="{accent}"/><path d="M8 16L16 8M10 8h6v6" fill="none"/>',
         "linkedin": f'<rect x="2" y="2" width="20" height="20" rx="4" fill="{accent}"/><path d="M7 10v7M7 7v.01M11 17v-7M11 13a3 3 0 0 1 6 0v4" fill="none" stroke="{fill}" stroke-width="2.4"/>',
         "mail": f'<rect x="2" y="5" width="20" height="14" rx="3" fill="{accent}"/><path d="M5 8.5l7 5 7-5" fill="none" stroke="{fill}" stroke-width="2.2"/>',
+        "resume": f'<path d="M5 2h10l5 5v15H5z" fill="{accent}"/><path d="M9 11h7M9 15h7M9 7h3" fill="none" stroke="{fill}" stroke-width="2"/>',
         "globe": f'<circle cx="12" cy="12" r="10" fill="{accent}"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18" fill="none" stroke="{fill}" stroke-width="1.8"/>',
         "github": f'<circle cx="12" cy="12" r="10" fill="{accent}"/><path d="M9 19v-3a3 3 0 0 1 .8-2.2C7 13.4 6 12 6 10a4 4 0 0 1 1-2.6 3.5 3.5 0 0 1 .1-2.4s1 0 2.6 1a8 8 0 0 1 4.6 0c1.6-1 2.6-1 2.6-1a3.5 3.5 0 0 1 .1 2.4A4 4 0 0 1 18 10c0 2-1 3.4-3.8 3.8A3 3 0 0 1 15 16v3" fill="none" stroke="{fill}" stroke-width="1.8"/>',
         "code": f'<rect x="2" y="2" width="20" height="20" rx="4" fill="{accent}"/><path d="M9.5 8L5.5 12l4 4M14.5 8l4 4-4 4" fill="none" stroke="{fill}" stroke-width="2.2"/>',

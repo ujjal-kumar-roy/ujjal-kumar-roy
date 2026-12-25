@@ -153,9 +153,10 @@ def stats(data: dict) -> dict:
         d -= dt.timedelta(days=1)
     streak_since = (d + dt.timedelta(days=1)) if cur else None
 
-    year_ago = (today - dt.timedelta(days=365)).isoformat()
+    year_ago = today - dt.timedelta(days=365)
+    year_ago -= dt.timedelta(days=(year_ago.weekday() + 1) % 7)  # GitHub's calendar starts on a Sunday
     return {
-        "last_year": sum(v for k, v in days.items() if k > year_ago),
+        "last_year": sum(v for k, v in days.items() if k >= year_ago.isoformat()),
         "total": sum(days.values()),
         "first_year": keys[0][:4] if keys else data["created"][:4],
         "current_streak": cur,

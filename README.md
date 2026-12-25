@@ -1,77 +1,81 @@
-<!-- Ujjal Kumar Roy — Senior Full-Stack Software Engineer · Next.js · React · TypeScript · Node.js · NestJS · Dhaka, Bangladesh · Open to remote & onsite -->
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Ujjal Kumar Roy — Senior Full-Stack Software Engineer (Next.js, React, TypeScript, Node.js, NestJS) based in Dhaka, Bangladesh. Open to remote, hybrid and onsite roles."></picture>
+<picture><source media="(max-width: 640px)" srcset="assets/hero-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Ujjal Kumar Roy, full-stack software engineer (React, Next.js, TypeScript, Node.js, NestJS) in Dhaka, Bangladesh. Open to remote work."></picture>
 
 <p align="center">
+<a href="mailto:ujjalroy7862@gmail.com?subject=Opportunity%20for%20Ujjal%20Kumar%20Roy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mail-dark.svg"><img src="assets/badge-mail-light.svg" height="46" alt="Email Ujjal Kumar Roy"></picture></a>
+<a href="https://ujjalkumarroy.web.app/resume/ujjal-kumar-roy-recruiter.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-resume-dark.svg"><img src="assets/badge-resume-light.svg" height="46" alt="Ujjal Kumar Roy's résumé (PDF)"></picture></a>
 <a href="https://www.linkedin.com/in/ujjalkumarroy/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-linkedin-dark.svg"><img src="assets/badge-linkedin-light.svg" height="46" alt="Ujjal Kumar Roy on LinkedIn"></picture></a>
-<a href="mailto:ujjalroy7862@gmail.com?subject=Opportunity%20for%20Ujjal%20Kumar%20Roy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mail-dark.svg"><img src="assets/badge-mail-light.svg" height="46" alt="Email Ujjal Kumar Roy at ujjalroy7862@gmail.com"></picture></a>
-<a href="https://my-portfolio-c465b.web.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-globe-dark.svg"><img src="assets/badge-globe-light.svg" height="46" alt="Ujjal Kumar Roy developer portfolio website"></picture></a>
-<a href="https://leetcode.com/ujjalroy7862"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-code-dark.svg"><img src="assets/badge-code-light.svg" height="46" alt="Ujjal Kumar Roy on LeetCode"></picture></a>
-<a href="https://stackoverflow.com/users/13442641/ujjal-roy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-stack-dark.svg"><img src="assets/badge-stack-light.svg" height="46" alt="Ujjal Kumar Roy on Stack Overflow"></picture></a>
+<a href="https://ujjalkumarroy.web.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-globe-dark.svg"><img src="assets/badge-globe-light.svg" height="46" alt="Ujjal Kumar Roy's portfolio website"></picture></a>
 </p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/label-about-dark.svg"><img src="assets/label-about-light.svg" width="100%" alt="About me"></picture>
+I'm a **full-stack software engineer with 4+ years of experience** in **React, Next.js, TypeScript, Node.js and NestJS**. At Frontier Semiconductor I lead a team of three on a national e-commerce platform. Before that I worked on Bangladesh's National Portal, which serves 60M+ hits a month, and built a payment gateway for 26 government polytechnic institutes.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/about-dark.svg"><img src="assets/about-light.svg" width="100%" alt="About Ujjal Kumar Roy: senior software engineer at Frontier Semiconductor in Dhaka, Bangladesh, with 4+ years shipping production JavaScript and TypeScript systems: national education payment portals for 26+ institutions, the Bangladesh judiciary's payment platform, a US fintech dashboard and, today, the frontend of a national-scale e-commerce platform. Work sits where product meets reliability: multi-gateway payment integration, SSO and government compliance, role-based access control and production debugging. Currently exploring agentic development and AI-integrated backends."></picture>
+## At a glance
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/numbers-dark.svg"><img src="assets/numbers-light.svg" width="100%" alt="Ujjal Kumar Roy in numbers: 4+ years shipping production systems; 26+ institutions served; 500+ active users; 250+ production bugs fixed; 60% faster transaction processing; 314+ DSA problems solved."></picture>
+| **Roles** | Senior full-stack, frontend (React, Next.js) or backend (Node.js, NestJS) roles, including products with AI features |
+|:---|:---|
+| **Setup** | Remote, full-time or contract. Also open to relocating with visa support |
+| **Hours** | Based in Dhaka (UTC+6), and can overlap with US and EU working hours |
+| **Stack** | TypeScript, React, Next.js, Node.js, NestJS, REST APIs, PostgreSQL, MySQL, MongoDB, Redis, AWS, Docker, CI/CD, LLM and RAG features |
+| **Speaks** | English (professional), Bangla (native) |
+| **Email** | [ujjalroy7862@gmail.com](mailto:ujjalroy7862@gmail.com?subject=Opportunity%20for%20Ujjal%20Kumar%20Roy) |
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/label-recruiter-dark.svg"><img src="assets/label-recruiter-light.svg" width="100%" alt="Recruiter snapshot"></picture>
+<picture><source media="(max-width: 640px)" srcset="assets/numbers-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/numbers-dark.svg"><img src="assets/numbers-light.svg" width="100%" alt="Results: 60M+ monthly hits on the national portal I worked on; ~40% faster API responses with Redis caching; 30% faster first paint with Next.js SSR, SSG and ISR; 26 government institutes on a payment gateway I built; 250+ critical production bugs fixed at 99.9% uptime; 3 engineers on the team I lead today."></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/recruiter-dark.svg"><img src="assets/recruiter-light.svg" width="100%" alt="Recruiter snapshot. Current role: Senior Software Engineer @ Frontier Semiconductor Bangladesh Ltd.; Best-fit titles: Senior Full-Stack Engineer · Frontend Engineer (React / Next.js) · Backend Engineer (Node.js / NestJS) · Fintech / Payments Engineer; Core stack: TypeScript · Next.js · React · Node.js · NestJS · PostgreSQL / MySQL · Redis · RabbitMQ · AWS · Docker; Domains: Payments &amp; fintech · e-commerce · government platforms · HR &amp; CRM; Location: Dhaka, Bangladesh (UTC+6) · open to relocation and visa sponsorship; Work setup: Remote, hybrid or onsite · full-time or contract · overlap with US, EU, Middle East and APAC hours; Fastest contact: ujjalroy7862@gmail.com · linkedin.com/in/ujjalkumarroy."></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/label-bring-dark.svg"><img src="assets/label-bring-light.svg" width="100%" alt="What I bring to a team"></picture>
+## Selected work
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/bring-0-dark.svg"><img src="assets/bring-0-light.svg" width="49%" alt="Full-stack delivery: Features owned end to end, from schema and REST API design to accessible, responsive React and Next.js interfaces."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/bring-1-dark.svg"><img src="assets/bring-1-light.svg" width="49%" alt="Payments &amp; fintech: Multi-gateway payment flows, reconciliation, transaction monitoring and SMS pipelines that handle real money daily."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/bring-2-dark.svg"><img src="assets/bring-2-light.svg" width="49%" alt="Architecture &amp; security: Microservices, SSO / CDAP authentication, government compliance and multi-tenant role-based access control."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/bring-3-dark.svg"><img src="assets/bring-3-light.svg" width="49%" alt="Production reliability: 250+ production bugs resolved and a 60% cut in transaction processing time."></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/bring-4-dark.svg"><img src="assets/bring-4-light.svg" width="49%" alt="Team-ready engineering: Code review, clean Git workflows, Docker environments, CI/CD and documentation the next engineer can use."></picture>
+<a href="https://ai-shop-assistant-three.vercel.app"><picture><source media="(max-width: 640px)" srcset="assets/work-0-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-0-dark.svg"><img src="assets/work-0-light.svg" width="410" alt="AI Shopping Assistant: A store chatbot that answers only from the shop's own catalog and policies, shows its sources, and checks the customer's email before sharing an order. Impact: live, with 20 unit tests."></picture></a>
+<picture><source media="(max-width: 640px)" srcset="assets/work-1-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-1-dark.svg"><img src="assets/work-1-light.svg" width="410" alt="National E-commerce Platform: Customer, vendor and admin dashboards, Stripe, PayPal and American Express checkout, and order processing on Amazon SQS. Impact: ~40% faster API responses."></picture>
+<a href="https://bangladesh.gov.bd"><picture><source media="(max-width: 640px)" srcset="assets/work-2-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-2-dark.svg"><img src="assets/work-2-light.svg" width="410" alt="Bangladesh National Portal: Admin module and content tools used by government officials, plus a large MySQL to MongoDB migration run with Apache Airflow. Impact: 60M+ hits a month."></picture></a>
+<picture><source media="(max-width: 640px)" srcset="assets/work-3-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-3-dark.svg"><img src="assets/work-3-light.svg" width="410" alt="Polytechnic Payment Gateway: Payment and collection portal for government polytechnic institutes, with the Ekpay gateway, SMS and single sign-on through Keycloak. Impact: 26 institutes nationwide."></picture>
+<a href="https://edirectory.portal.gov.bd"><picture><source media="(max-width: 640px)" srcset="assets/work-4-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-4-dark.svg"><img src="assets/work-4-light.svg" width="410" alt="Government e-Directory API: REST API for the national directory of officials, with search across five levels, from division down to office. Impact: serves web, Android and iOS."></picture></a>
+<picture><source media="(max-width: 640px)" srcset="assets/work-5-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-5-dark.svg"><img src="assets/work-5-light.svg" width="410" alt="Judipay: Production support for the payment platform of Bangladesh's judiciary, under national financial regulations. Impact: 250+ critical bugs fixed."></picture>
 </p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/label-stack-dark.svg"><img src="assets/label-stack-light.svg" width="100%" alt="Tech stack"></picture>
+<p align="center"><a href="https://github.com/ujjal-kumar-roy/ai-shop-assistant"><b>Read the AI Shopping Assistant code →</b></a></p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="Tech stack. Core: TypeScript, JavaScript, Next.js, React, Node.js, NestJS, Express; Data, messaging &amp; cloud: PostgreSQL, MySQL, MongoDB, Redis, RabbitMQ, AWS, Google Cloud, Docker, Linux; Also fluent: Vue.js, Tailwind CSS, Redux, Laravel, PHP, Python, Django."></picture>
+## Experience
+
+### Full-Stack Software Engineer, Frontier Semiconductor
+Jun 2025 – present · Dhaka, Bangladesh
+
+- Lead full-stack development of a national B2C e-commerce platform and a team of three engineers, using Next.js 16, TypeScript, Redux Toolkit and Material UI.
+- Cut average API response time by about **40%** on product and search endpoints with a Redis caching and session layer.
+- Reduced First Contentful Paint by **30%** with Next.js SSR, SSG and ISR.
+- Integrated Stripe, PayPal and American Express checkout with 3D Secure, alongside local payment gateways.
+- Set up Amazon SQS for order processing, notifications and inventory sync, and built email analytics on SQS, SES and S3.
+- Worked with backend engineers on REST APIs and LLM features, including RAG-based product search.
+
+### Software Engineer, Soft BD
+Aug 2023 – May 2025 · Dhaka, Bangladesh
+
+- Built the national payment gateway for **26 polytechnic institutes** with Vue.js, Laravel and NestJS microservices, Ekpay, SMS and Keycloak single sign-on.
+- Worked on the Bangladesh National Portal (**25,000+ sites, 60M+ hits a month**): admin module, content tools, and a MySQL to MongoDB migration with Apache Airflow.
+- Built the government e-Directory REST API in Laravel 10, used by web, Android and iOS apps.
+- Fixed **250+ critical production bugs** on the Judipay payment platform while it kept 99.9% uptime.
+- Managed GitLab CI/CD pipelines and Google Cloud deployments, and mentored junior developers.
+
+### Earlier remote work
+
+- **Software Engineer Intern, Fliqaindia** (Apr – Aug 2023): turned Figma designs into production React apps and deployed them on Google Cloud.
+- **Freelance web developer** (2022 – Apr 2023): built and launched three client sites on the MERN stack, including one for a UK car dealership.
+
+## Tech stack
+
+<picture><source media="(max-width: 640px)" srcset="assets/stack-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="Tech stack. Frontend: TypeScript, JavaScript, React, Next.js, Vue.js, Redux Toolkit, Tailwind CSS, Material UI; Backend: Node.js, NestJS, Express, Laravel, PHP, REST APIs, Microservices, Keycloak SSO; Data and messaging: PostgreSQL, MySQL, MongoDB, Redis, Varnish, Amazon SQS, RabbitMQ, Airflow; Cloud and delivery: AWS, Google Cloud, Docker, GitLab CI/CD, Linux, Vercel; Payments: Stripe, PayPal, American Express, Ekpay; AI: LLM integration, RAG, Claude API, Prompt engineering."></picture>
+
+## Education and awards
+
+- **BSc in Computer Science and Engineering**, Green University of Bangladesh, 2019 – 2023. CGPA 3.85 out of 4.00.
+- 5× Vice Chancellor's Award and 4× Dean's Award for academic results.
+- 2× first runner-up in inter-university programming contests.
+- 300+ algorithm problems solved, including on [LeetCode](https://leetcode.com/u/ujjalroy7862/).
 
 <details>
-<summary><b>Full skills list</b></summary>
+<summary><b>GitHub activity (updated every night)</b></summary>
 <br/>
 
-| Layer | Tools & Technologies |
-|:---|:---|
-| **Languages** | TypeScript · JavaScript (ES6+) · PHP · Python · SQL |
-| **Frontend** | Next.js 15 · React · Vue.js · Redux · TailwindCSS · Shadcn UI · Figma to code |
-| **Backend** | Node.js · NestJS · Express · Laravel 10 · Django · REST API design · Microservices |
-| **Data & messaging** | PostgreSQL · MySQL · MongoDB · Redis · RabbitMQ |
-| **DevOps & Cloud** | AWS · Google Cloud Platform (GCP) · Docker · Linux · Nginx · CI/CD · Git & GitHub |
-| **Integrations** | Ekpay payment gateway · Teletalk SMS gateway · SSO / CDAP · third-party REST APIs |
-| **Practices** | System design · Role-based access control · Code review · Agile delivery · SEO optimisation |
-
-</details>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/label-experience-dark.svg"><img src="assets/label-experience-light.svg" width="100%" alt="Experience"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg"><img src="assets/experience-light.svg" width="100%" alt="Experience. Senior Software Engineer at Frontier Semiconductor Bangladesh Ltd. (Jun 2025 – Present): Leading frontend development for a national-scale e-commerce platform, with full-stack TypeScript services behind it.; Software Engineer at Soft BD Ltd. (Aug 2023 – May 2025): Led development of national-scale payment infrastructure serving 26+ polytechnic institutions and the Bangladesh judiciary. Architected government security and SSO integration, resolved 250+ production bugs, and shipped enterprise payroll and CRM platforms.; Software Engineer, Intern at Fliqaindia (Apr 2023 – Aug 2023): Converted Figma designs into production React applications and owned GCP deployments with SEO optimisation."></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/label-work-dark.svg"><img src="assets/label-work-light.svg" width="100%" alt="Featured work"></picture>
-
-<p align="center">
-<a href="https://judipay.gov.bd"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-0-dark.svg"><img src="assets/work-0-light.svg" width="49%" alt="Judipay — Bangladesh Judiciary Payment System: government-grade payment platform with SSO &amp; CDAP authentication, multi-gateway support and national security compliance. Impact: hardened the judiciary's payment flow; 250+ production bugs resolved."></picture></a>
-<a href="https://polytechnic.aalo.xyz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-1-dark.svg"><img src="assets/work-1-light.svg" width="49%" alt="Polytechnic Payment Portal: multi-role payment platform for 26 polytechnic institutions across Bangladesh, with Ekpay, Teletalk SMS and real-time transaction monitoring. Impact: 60% reduction in transaction processing time."></picture></a>
-<a href="https://www.elitestakescap.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-2-dark.svg"><img src="assets/work-2-light.svg" width="49%" alt="Elite Stacks Capital — US fintech dashboard: investment management platform with plan purchasing, multi-tier user roles, external API integration and real-time data sync. Impact: streamlined plan management for 500+ active users."></picture></a>
-<a href="https://dev-hrpay.softbd.xyz"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/work-3-dark.svg"><img src="assets/work-3-light.svg" width="49%" alt="Payroll CRM — enterprise HR management: automated payroll with dynamic reporting, leave management, attendance tracking and KPI dashboards. Impact: 40% less HR processing time through automation."></picture></a>
-</p>
-
-<p align="center"><a href="https://github.com/ujjal-kumar-roy?tab=repositories"><b>Browse all my repositories →</b></a></p>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/label-recognition-dark.svg"><img src="assets/label-recognition-light.svg" width="100%" alt="Recognition"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/recognition-dark.svg"><img src="assets/recognition-light.svg" width="100%" alt="Recognition: 3.85 CGPA out of 4.00 · BSc CSE, Green University of Bangladesh; 5× Vice Chancellor's Award for outstanding semester results; 4× Dean's Award for academic excellence; 2× First Runner-Up in university programming contests; 314+ problems solved on LeetCode, URI/Beecrowd and HackerRank."></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/label-activity-dark.svg"><img src="assets/label-activity-light.svg" width="100%" alt="GitHub activity"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="On GitHub: 10,505 contributions in the last year, a 384-day current streak, longest streak 384 days, 16,924 contributions since 2020, 187 public repos, 13 stars earned, 3 followers."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="On GitHub: 10,575 contributions in the last year, a 384-day current streak, longest streak 384 days, 16,924 contributions since 2020."></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/graph-6m-dark.svg"><img src="assets/graph-6m-light.svg" width="100%" alt="3,505 contributions in the last 6 months"></picture>
 
@@ -83,16 +87,6 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/line-30d-dark.svg"><img src="assets/line-30d-light.svg" width="100%" alt="710 contributions in the last 30 days"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/label-contact-dark.svg"><img src="assets/label-contact-light.svg" width="100%" alt="Let's work together"></picture>
+</details>
 
-<a href="mailto:ujjalroy7862@gmail.com?subject=Opportunity%20for%20Ujjal%20Kumar%20Roy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contact-dark.svg"><img src="assets/contact-light.svg" width="100%" alt="Hiring for a senior full-stack, frontend (React / Next.js) or backend (Node.js / NestJS) role? Email ujjalroy7862@gmail.com. I reply within a day."></picture></a>
-
-<p align="center">
-<a href="mailto:ujjalroy7862@gmail.com?subject=Opportunity%20for%20Ujjal%20Kumar%20Roy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mail-dark.svg"><img src="assets/badge-mail-light.svg" height="46" alt="Email Ujjal Kumar Roy at ujjalroy7862@gmail.com"></picture></a>
-<a href="https://www.linkedin.com/in/ujjalkumarroy/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-linkedin-dark.svg"><img src="assets/badge-linkedin-light.svg" height="46" alt="Ujjal Kumar Roy on LinkedIn"></picture></a>
-<a href="https://my-portfolio-c465b.web.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-globe-dark.svg"><img src="assets/badge-globe-light.svg" height="46" alt="Ujjal Kumar Roy developer portfolio website"></picture></a>
-</p>
-
-<p align="center"><img alt="Profile views" src="https://komarev.com/ghpvc/?username=ujjal-kumar-roy&amp;color=ff5a36&amp;style=flat-square&amp;label=Profile+Views"/></p>
-
-<p align="center"><sub><i>Ujjal Kumar Roy — senior full-stack developer in Dhaka, Bangladesh · Next.js developer · React developer · TypeScript · Node.js and NestJS backend engineer · microservices · Redis · RabbitMQ · AWS · payment gateway integration · e-commerce, fintech and government web applications · available for remote work worldwide.</i></sub></p>
+<a href="mailto:ujjalroy7862@gmail.com?subject=Opportunity%20for%20Ujjal%20Kumar%20Roy"><picture><source media="(max-width: 640px)" srcset="assets/contact-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/contact-dark.svg"><img src="assets/contact-light.svg" width="100%" alt="Hiring for a remote full-stack, frontend or backend role? Email ujjalroy7862@gmail.com. I reply within a day."></picture></a>
