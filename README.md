@@ -75,17 +75,17 @@ Aug 2023 – May 2025 · Dhaka, Bangladesh
 <summary><b>GitHub activity (updated every night)</b></summary>
 <br/>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="On GitHub: 10,857 contributions in the last year, a 391-day current streak, longest streak 391 days, 17,682 contributions since 2020."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="On GitHub: 10,906 contributions in the last year, a 392-day current streak, longest streak 392 days, 17,731 contributions since 2020."></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/graph-6m-dark.svg"><img src="assets/graph-6m-light.svg" width="100%" alt="3,572 contributions in the last 6 months"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/graph-6m-dark.svg"><img src="assets/graph-6m-light.svg" width="100%" alt="3,621 contributions in the last 6 months"></picture>
 
 <details><summary><b>Last 12 months</b></summary>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/graph-12m-dark.svg"><img src="assets/graph-12m-light.svg" width="100%" alt="10,857 contributions in the last 12 months"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/graph-12m-dark.svg"><img src="assets/graph-12m-light.svg" width="100%" alt="10,906 contributions in the last 12 months"></picture>
 
 </details>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/line-30d-dark.svg"><img src="assets/line-30d-light.svg" width="100%" alt="718 contributions in the last 30 days"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/line-30d-dark.svg"><img src="assets/line-30d-light.svg" width="100%" alt="749 contributions in the last 30 days"></picture>
 
 </details>
 
